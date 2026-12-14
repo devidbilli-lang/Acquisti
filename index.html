@@ -664,6 +664,50 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
    o, scorrendo di lato, le tabelle. */
 @media(min-width:1200px) and (min-height:620px){.side-accesso{position:fixed;left:16px;bottom:16px;width:220px;margin-top:0;z-index:5;}}
 @media(max-width:480px){.blocco-card{padding:22px 18px 18px;}.blocco-titolo{font-size:28px;}.blocco-logo{height:58px;}}
+/* ===== SUPER ADMIN ===== */
+body.modo-sa .full-wrap{display:none !important;}
+#sa-app{max-width:1500px;margin:0 auto;padding:18px 18px 40px;}
+#sa-app[hidden]{display:none;}
+.sa-testa{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.sa-titolo{font-size:20px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px;}
+.sa-pill{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;}
+.sa-schede,.sa-sottoschede{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.sa-scheda,.sa-sotto{border:1.5px solid var(--accent);background:#fff;color:var(--accent2);border-radius:10px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:8px;}
+.sa-sotto{font-size:12px;padding:7px 12px;}
+.sa-scheda.attiva,.sa-sotto.attiva{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.sa-pannello[hidden]{display:none;}
+.sa-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
+.sa-barra .sa-conta{font-size:12px;font-weight:700;color:var(--text-muted);margin-left:auto;}
+.sa-tabwrap{overflow:auto;max-height:calc(100vh - 230px);border:2px solid var(--accent);border-radius:12px;background:#fff;}
+table.sa-tab{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;}
+table.sa-tab th{position:sticky;top:0;z-index:2;background:#e6f7fa;color:#0e7490;font-weight:800;text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--accent);white-space:nowrap;}
+table.sa-tab th .sa-fbtn{border:none;background:transparent;cursor:pointer;color:#0e7490;font-size:11px;padding:0 0 0 4px;}
+table.sa-tab th .sa-fbtn.attivo{color:#dc2626;}
+table.sa-tab th.auto{background:#eef2f7;color:#64748b;}
+table.sa-tab td{border-bottom:1px solid #eef2f7;padding:0;vertical-align:top;text-align:left;}
+table.sa-tab td.auto{background:#f8fafc;color:#64748b;padding:6px 8px;white-space:nowrap;}
+table.sa-tab td.testo{padding:6px 8px;}
+table.sa-tab td input{width:100%;min-width:90px;border:1px solid transparent;background:transparent;padding:6px 8px;font-size:12px;font-family:'Montserrat',sans-serif;color:var(--text);text-transform:none !important;}
+table.sa-tab td input:focus{outline:none;border-color:var(--accent2);background:#fff;}
+table.sa-tab td.cambiata input{background:#fef9c3;}
+table.sa-tab tr.nuova td input{background:#ecfdf5;}
+table.sa-tab tr.elim td{background:#fee2e2 !important;}
+table.sa-tab tr.elim td input{text-decoration:line-through;color:#991b1b;}
+table.sa-tab td.az{width:34px;text-align:center;padding:3px;}
+table.sa-tab td.az button{border:none;background:transparent;cursor:pointer;font-size:14px;}
+table.sa-tab th.obbl::after{content:' *';color:#dc2626;}
+.sa-filtro{position:fixed;z-index:900;background:#fff;border:2px solid var(--accent);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.18);padding:10px;width:260px;font-size:12px;}
+.sa-filtro[hidden]{display:none;}
+.sa-filtro input[type=text]{width:100%;padding:7px 9px;border:1.5px solid var(--accent);border-radius:8px;font-size:12px;margin:6px 0;text-transform:none !important;}
+.sa-filtro .vals{max-height:220px;overflow:auto;border:1px solid #eef2f7;border-radius:8px;padding:4px;}
+.sa-filtro .vals label{display:flex;gap:6px;align-items:center;padding:3px 4px;cursor:pointer;}
+.sa-filtro .riga{display:flex;gap:6px;margin-top:6px;}
+.sa-filtro button{flex:1;padding:6px 8px;font-size:12px;}
+.sa-stato{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;}
+.sa-stato.si{background:#dcfce7;color:#166534;}
+.sa-stato.no{background:#ffedd5;color:#9a3412;}
+.sa-link{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+.sa-link input{flex:1 1 320px;padding:9px 12px;border:1.5px solid var(--accent);border-radius:10px;font-size:13px;font-weight:600;font-family:'Montserrat',sans-serif;text-transform:none !important;}
 /* ===== SICUREZZA ===== */
 .sic-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start;}
 .sic-card{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:16px 18px;box-shadow:0 0 16px 2px rgba(57,224,244,0.35),0 0 40px 8px rgba(57,224,244,0.12);}
@@ -711,6 +755,29 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
       <button type="submit" class="btn-primary blocco-btn" id="acc-entra">Entra</button>
       <button type="button" class="blocco-link" onclick="mostraBlocco('reimposta')">Password dimenticata?</button>
     </form>
+    <form id="blocco-sa" hidden onsubmit="inviaLoginSA(event)">
+      <div class="blocco-sotto">Super Admin</div>
+      <label for="sa-password">Password Super Admin</label>
+      <div class="pass-campo"><input type="password" id="sa-password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="sa-password" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="blocco-errore" id="sa-errore" hidden role="alert"></div>
+      <button type="submit" class="btn-primary blocco-btn" id="sa-entra">Entra</button>
+      <button type="button" class="blocco-link" onclick="mostraBloccoSA('reimposta')">Password dimenticata?</button>
+      <button type="button" class="blocco-link" onclick="tornaApp()">Torna all'app</button>
+    </form>
+    <form id="blocco-sa-imposta" hidden onsubmit="inviaImpostaSA(event)">
+      <div class="blocco-sotto" id="sai-titolo">Crea la password del Super Admin</div>
+      <p class="blocco-testo">Serve la <b>chiave amministratore</b>. La password deve essere diversa da quelle dell'app.</p>
+      <label for="sai-chiave">Chiave amministratore</label>
+      <div class="pass-campo"><input type="password" id="sai-chiave" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="sai-chiave" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <label for="sai-nuova">Nuova password (almeno 8 caratteri)</label>
+      <div class="pass-campo"><input type="password" id="sai-nuova" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="sai-nuova" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <label for="sai-ripeti">Ripeti la password</label>
+      <div class="pass-campo"><input type="password" id="sai-ripeti" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="sai-ripeti" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="blocco-errore" id="sai-errore" hidden role="alert"></div>
+      <button type="submit" class="btn-primary blocco-btn" id="sai-salva">Salva ed entra</button>
+      <button type="button" class="blocco-link" id="sai-indietro" onclick="mostraBloccoSA('login')">Torna all'accesso</button>
+      <button type="button" class="blocco-link" onclick="tornaApp()">Torna all'app</button>
+    </form>
     <form id="blocco-imposta" hidden onsubmit="inviaImposta(event)">
       <div class="blocco-sotto" id="imp-titolo">Crea la password dell'app</div>
       <p class="blocco-testo" id="imp-testo"></p>
@@ -728,6 +795,38 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
     </form>
   </div>
 </div>
+<!-- SUPER ADMIN: pannello (index.html?superadmin, oppure logo della schermata di accesso premuto 3 secondi) -->
+<div id="sa-app" hidden>
+  <div class="sa-testa">
+    <div class="sa-titolo"><span class="sa-pill">Super Admin</span> Materiali Consumabili (Valentano)</div>
+    <button class="btn-secondary" onclick="esciSA()">Esci</button>
+  </div>
+  <div class="sa-schede" role="tablist">
+    <button class="sa-scheda attiva" data-sa="profili" onclick="saScheda('profili')">Profili</button>
+    <button class="sa-scheda" data-sa="database" onclick="saScheda('database')">Database</button>
+    <button class="sa-scheda" data-sa="sicurezza" onclick="saScheda('sicurezza')">Sicurezza <span class="tab-badge" id="badge-sicurezza" hidden>0</span></button>
+  </div>
+  <div id="sa-profili" class="sa-pannello"></div>
+  <div id="sa-database" class="sa-pannello" hidden>
+    <div class="sa-sottoschede" id="sa-sottoschede"></div>
+    <div id="sa-griglia"></div>
+  </div>
+  <div id="sa-sicurezza" class="sa-pannello" hidden><div class="sic-wrap" id="sic-contenuto"><div class="sic-vuoto">Caricamento…</div></div></div>
+</div>
+<!-- MODAL SUPER ADMIN: password di un accesso -->
+<div class="modal-overlay" id="modal-sa-pwd">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-title" id="m-sp-title">Cambia password</div>
+    <div class="modal-info" id="m-sp-info"></div>
+    <div class="fg"><label>Nuova password (almeno 8 caratteri)</label><div class="pass-campo"><input type="password" id="m-sp-nuova" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="m-sp-nuova" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div>
+    <div class="fg"><label>Ripeti la password</label><div class="pass-campo"><input type="password" id="m-sp-ripeti" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-occhio="m-sp-ripeti" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modal-sa-pwd')">Annulla</button>
+      <button class="btn-primary" onclick="saSalvaPassword()">Salva password</button>
+    </div>
+  </div>
+</div>
+<div class="sa-filtro" id="sa-filtro" hidden></div>
 <div id="alert-box" class="alert-box"></div>
 <div class="saving-overlay" id="saving-overlay">
   <div class="saving-card">
@@ -782,15 +881,9 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
     Richieste
     <span class="tab-badge" id="badge-richieste" hidden>0</span>
   </button>
-  <button class="tab-btn solo-gestore" data-tab="sicurezza">
-    <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
-    Sicurezza
-    <span class="tab-badge" id="badge-sicurezza" hidden>0</span>
-  </button>
 </div>
 <div class="side-accesso" id="side-accesso" hidden>
   <div class="side-ruolo" id="side-ruolo" hidden title="Sei entrato con la password visualizzatore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Sola lettura</div>
-  <button class="side-btn solo-gestore" onclick="apriCambiaPassword()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>Cambia password</button>
   <button class="side-btn" onclick="esciApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg>Esci</button>
 </div>
 </aside>
@@ -977,8 +1070,6 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
       <input type="text" id="f-r-materiale" placeholder="Materiale..." style="width:180px;" oninput="filtra()"/>
       <button class="clear-btn" onclick="document.getElementById('f-r-materiale').value='';filtra()">×</button>
     </div>
-    <button class="btn-viola solo-gestore" onclick="apriLinea(null)" title="Crea una linea: nome, password, mail e materiali">+ Aggiungi Linea</button>
-    <button class="btn-secondary solo-gestore" onclick="apriLinee()" title="Elenco delle linee: modifica, password, indirizzo della pagina">Gestisci linee</button>
     <button class="btn-secondary" onclick="caricaRichieste(false)" title="Rileggi le richieste dal server">↻ Aggiorna</button>
   </div>
   <div class="layout">
@@ -1012,9 +1103,6 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
       </div>
     </div>
   </div>
-</div>
-<div id="tab-sicurezza" class="tab-panel solo-gestore">
-  <div class="sic-wrap" id="sic-contenuto"><div class="sic-vuoto">Caricamento…</div></div>
 </div>
 <!-- FAB inline a fine layout (segue la tabella attiva) -->
 <div class="fab-host"><button class="fab-add" id="fab">+ Aggiungi</button></div>
@@ -1240,6 +1328,7 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
       <input type="checkbox" id="m-l-attiva" style="width:16px;height:16px;accent-color:#8635e7;"> Linea attiva (può entrare e inviare richieste)
     </label>
     <div class="modal-actions">
+      <button class="btn-danger" id="m-l-elimina" style="margin-right:auto;padding:10px 16px;font-size:13px;" onclick="eliminaLinea(editingLineaId)">Elimina linea</button>
       <button class="btn-secondary" onclick="closeModal('modal-linea')">Annulla</button>
       <button class="btn-viola" onclick="salvaLinea()">Salva linea</button>
     </div>
@@ -1522,9 +1611,8 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
     activeTab = btn.dataset.tab;
     // nella scheda Richieste non c'e' nulla da aggiungere a mano: il pulsante "+ Aggiungi" sparisce
-    document.querySelector('.fab-host').style.display = (activeTab==='richieste' || activeTab==='sicurezza') ? 'none' : '';
+    document.querySelector('.fab-host').style.display = (activeTab==='richieste') ? 'none' : '';
     if(activeTab==='richieste') caricaRichieste(true);
-    if(activeTab==='sicurezza') caricaSicurezza(false);
     filtra();
   });
 });
@@ -4305,6 +4393,7 @@ function apriLinea(id){
   const l = id ? richData.linee.find(x=>x.id===id) : null;
   editingLineaId = l ? l.id : null;
   document.getElementById('m-l-title').textContent = l ? 'Modifica linea' : 'Aggiungi linea';
+  document.getElementById('m-l-elimina').hidden = !l;
   document.getElementById('m-l-nome').value = l ? l.nome : '';
   const p = document.getElementById('m-l-pass');
   p.value = '';
@@ -4404,12 +4493,10 @@ async function salvaLinea(){
   gestioneOccupata = true;
   showSpinner('Salvataggio linea...');
   try{
-    await azioneGestione('/api/gestione/linea', { id: editingLineaId, nome, password, email, tutti, materiali, attiva });
-    await caricaRichieste(true, true);
+    await saFetch('/api/sa/linea', { id: editingLineaId, nome, password, email, tutti, materiali, attiva });
     closeModal('modal-linea');
     editingLineaId = null;
-    if(document.getElementById('modal-linee').classList.contains('open')) renderLinee();
-    else apriLinee();   // aggiunta dal pulsante della scheda: mostra la linea appena creata
+    await saCaricaProfili();
     showSuccess('Linea salvata!');
   }catch(e){
     hideSpinner();
@@ -4425,9 +4512,10 @@ async function eliminaLinea(id){
   gestioneOccupata = true;
   showSpinner('Eliminazione...');
   try{
-    await azioneGestione('/api/gestione/linea-elimina', { id });
-    await caricaRichieste(true, true);
-    renderLinee();
+    await saFetch('/api/sa/linea-elimina', { id });
+    closeModal('modal-linea');
+    editingLineaId = null;
+    await saCaricaProfili();
     showSuccess('Eliminata!');
   }catch(e){
     hideSpinner();
@@ -4438,8 +4526,557 @@ async function eliminaLinea(id){
 }
 
 // ===========================================================
+// SUPER ADMIN
+// Accesso nascosto: index.html?superadmin, oppure logo della schermata di accesso premuto 3 secondi.
+// Password propria, sessione di 8 ore tenuta solo in questa scheda del browser.
+// Schede: Profili (accessi e linee), Database (tabelle modificabili + storico), Sicurezza.
+// ===========================================================
+const K_TOKEN_SA = 'mcvt_sa_sessione';
+let modoSA = false;
+let saSchedaAttiva = 'profili';
+let saProfili = null;
+let saPwdRuolo = null;
+
+function getTokenSA(){
+  try{
+    const t = sessionStorage.getItem(K_TOKEN_SA) || '';
+    const p = t.split('.');
+    return (p.length === 4 && p[0] === 'sa' && Number(p[1]) > Date.now()) ? t : '';
+  }catch(_){ return ''; }
+}
+function setTokenSA(t){ try{ if(t) sessionStorage.setItem(K_TOKEN_SA, t); else sessionStorage.removeItem(K_TOKEN_SA); }catch(_){} }
+
+async function saFetch(path, body){
+  let r;
+  try{
+    r = await fetch(getApiConfig().url + path, {
+      method:'POST',
+      headers: Object.assign({ 'Content-Type':'application/json' }, getTokenSA() ? { 'Authorization':'Bearer ' + getTokenSA() } : {}),
+      body: JSON.stringify(body || {})
+    });
+  }catch(_){ throw new Error('Connessione non riuscita. Controlla la rete e riprova.'); }
+  let d;
+  try{ d = await r.json(); }catch(_){ throw new Error('Il server non ha risposto correttamente (HTTP '+r.status+')'); }
+  if(d && d.saAccesso === false){ saPerso('Sessione del Super Admin scaduta: entra di nuovo.'); throw new Error(d.error || 'Accesso scaduto'); }
+  if(!d || d.ok === false) throw new Error((d && d.error) || ('HTTP ' + r.status));
+  return d;
+}
+
+function tornaApp(){
+  uscitaVoluta = true;
+  setTokenSA('');
+  location.href = location.pathname;
+}
+function mostraBloccoSA(vista, errore){
+  modoSA = true;
+  document.body.classList.remove('modo-sa');
+  document.getElementById('sa-app').hidden = true;
+  document.getElementById('blocco-app').hidden = false;
+  impostaInerte(true);
+  ['blocco-attesa','blocco-login','blocco-imposta'].forEach(id=>document.getElementById(id).hidden = true);
+  const imposta = vista === 'prima' || vista === 'reimposta';
+  document.getElementById('blocco-sa').hidden = imposta;
+  document.getElementById('blocco-sa-imposta').hidden = !imposta;
+  document.getElementById('blocco-attesa').hidden = vista !== 'attesa';
+  if(vista === 'attesa'){ document.getElementById('blocco-sa').hidden = true; return; }
+  if(imposta){
+    nascondiCampiPassword(['sai-chiave','sai-nuova','sai-ripeti']);
+    erroreBlocco('sai-errore', errore);
+    document.getElementById('sai-titolo').textContent = vista === 'prima' ? 'Crea la password del Super Admin' : 'Reimposta la password del Super Admin';
+    document.getElementById('sai-indietro').hidden = vista === 'prima';
+    setTimeout(()=>document.getElementById('sai-chiave').focus(), 30);
+  } else {
+    nascondiCampiPassword(['sa-password']);
+    erroreBlocco('sa-errore', errore);
+    setTimeout(()=>document.getElementById('sa-password').focus(), 30);
+  }
+}
+async function avvioSA(){
+  // entrando dal logo: la pagina dell'app non e' ancora partita, quindi non c'e' nulla da salvare
+  if(appAvviata && (localDirty || pushInFlight)){ showAlert('Aspetta che le modifiche siano salvate, poi riprova','err'); return; }
+  try{ document.getElementById('blocco-logo').src = document.querySelector('.brand-wordmark').src; }catch(_){}
+  clearInterval(pollTimer);
+  if(getTokenSA()){ apriPannelloSA(); return; }
+  mostraBloccoSA('attesa');
+  let st = null;
+  try{ const r = await fetch(getApiConfig().url + '/api/sa/stato'); st = await r.json(); }catch(_){ st = null; }
+  if(!st || st.ok === false){
+    mostraBloccoSA('login', (st && /Endpoint non trovato/i.test(st.error||'')) ? 'Pubblica prima il nuovo worker.js su Cloudflare.' : 'Connessione non riuscita. Controlla la rete e riprova.');
+    return;
+  }
+  mostraBloccoSA(st.impostata ? 'login' : 'prima');
+}
+async function inviaLoginSA(ev){
+  ev.preventDefault();
+  if(accessoInCorso) return;
+  const password = document.getElementById('sa-password').value;
+  if(!password){ erroreBlocco('sa-errore','Inserisci la password'); return; }
+  const btn = document.getElementById('sa-entra');
+  accessoInCorso = true; btn.disabled = true; btn.textContent = 'Controllo…';
+  try{
+    const d = await postAccesso('/api/sa/login', { password });
+    if(d.daImpostare){ mostraBloccoSA('prima'); return; }
+    if(!d.ok){ erroreBlocco('sa-errore', d.error || 'Accesso non riuscito'); const c = document.getElementById('sa-password'); c.select(); c.focus(); return; }
+    setTokenSA(d.token);
+    nascondiCampiPassword(['sa-password']);
+    apriPannelloSA();
+  }catch(e){ erroreBlocco('sa-errore', e.message || String(e)); }
+  finally{ accessoInCorso = false; btn.disabled = false; btn.textContent = 'Entra'; }
+}
+async function inviaImpostaSA(ev){
+  ev.preventDefault();
+  if(accessoInCorso) return;
+  const chiave = document.getElementById('sai-chiave').value.trim();
+  const nuova = document.getElementById('sai-nuova').value;
+  const ripeti = document.getElementById('sai-ripeti').value;
+  if(!chiave){ erroreBlocco('sai-errore','Inserisci la chiave amministratore'); return; }
+  if(nuova.length < 8){ erroreBlocco('sai-errore','La password deve avere almeno 8 caratteri'); return; }
+  if(nuova !== ripeti){ erroreBlocco('sai-errore','Le due password non coincidono'); return; }
+  const btn = document.getElementById('sai-salva');
+  accessoInCorso = true; btn.disabled = true; btn.textContent = 'Salvataggio…';
+  try{
+    const d = await postAccesso('/api/sa/imposta', { chiave, password: nuova });
+    if(!d.ok){ erroreBlocco('sai-errore', d.error || 'Salvataggio non riuscito'); return; }
+    setTokenSA(d.token);
+    nascondiCampiPassword(['sai-chiave','sai-nuova','sai-ripeti']);
+    apriPannelloSA();
+    showSuccess('Password salvata!');
+  }catch(e){ erroreBlocco('sai-errore', e.message || String(e)); }
+  finally{ accessoInCorso = false; btn.disabled = false; btn.textContent = 'Salva ed entra'; }
+}
+function apriPannelloSA(){
+  modoSA = true;
+  document.getElementById('blocco-app').hidden = true;
+  impostaInerte(false);
+  document.body.classList.add('modo-sa');
+  document.getElementById('sa-app').hidden = false;
+  saScheda(saSchedaAttiva || 'profili', true);
+  avviaControlloSicurezza();
+}
+function saPerso(msg){
+  setTokenSA('');
+  clearInterval(sicTimer);
+  saGriglia = null;
+  document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+  mostraBloccoSA('login', msg);
+}
+async function esciSA(){
+  if(saModificheAperte() && !await showConfirm('Ci sono modifiche nella tabella non ancora salvate. Uscire e perderle?','Modifiche non salvate','Esci')) return;
+  tornaApp();
+}
+function saModificheAperte(){ return !!(saGriglia && !saGriglia.solaLettura && saContaModifiche(saGriglia) > 0); }
+async function saScheda(id, forza){
+  if(!forza && id === saSchedaAttiva) return;
+  if(saSchedaAttiva === 'database' && id !== 'database' && saModificheAperte()){
+    if(!await showConfirm('Ci sono modifiche nella tabella non ancora salvate. Cambiare scheda e perderle?','Modifiche non salvate','Cambia')) return;
+    saGriglia = null;
+  }
+  saSchedaAttiva = id;
+  document.querySelectorAll('.sa-scheda').forEach(b=>b.classList.toggle('attiva', b.dataset.sa === id));
+  ['profili','database','sicurezza'].forEach(p=>document.getElementById('sa-'+p).hidden = p !== id);
+  if(id === 'profili') saCaricaProfili();
+  if(id === 'database') saApriTabella(saTabellaAttiva, true);
+  if(id === 'sicurezza'){ renderSicurezza(); caricaSicurezza(false); }
+}
+
+// ---------------- PROFILI ----------------
+async function saCaricaProfili(){
+  const box = document.getElementById('sa-profili');
+  if(!saProfili) box.innerHTML = '<div class="sic-vuoto">Caricamento…</div>';
+  try{
+    saProfili = await saFetch('/api/sa/profili', {});
+    // la finestra delle linee legge materiali, linee e nomi delle consegne da qui (solo in memoria)
+    state.anagrafica = saProfili.materiali;
+    state.consegne = saProfili.nomiConsegne.map(n=>({ linea:n }));
+    richData.linee = saProfili.linee;
+    richData.linkLinee = saProfili.linkLinee || '';
+    renderProfiliSA();
+  }catch(e){
+    if(!saProfili) box.innerHTML = '<div class="sic-card largo"><div class="sic-testo">'+escapeHtml(e.message||String(e))+'</div></div>';
+  }
+}
+function renderProfiliSA(){
+  const d = saProfili; if(!d) return;
+  const box = document.getElementById('sa-profili');
+  const totMat = d.materiali.length;
+  const stato = ok=>'<span class="sa-stato '+(ok?'si':'no')+'">'+(ok?'impostata':'da impostare')+'</span>';
+  const righe = d.accessi.map(a=>
+    '<tr><td class="testo"><b>'+escapeHtml(a.nome)+'</b></td><td class="testo">'+escapeHtml(a.descrizione)+'</td><td class="testo">—</td><td class="testo">—</td>'+
+    '<td class="testo">'+stato(a.impostata)+'</td><td class="testo">sì</td>'+
+    '<td class="az"><button title="Cambia password" onclick="saApriPassword(\''+a.ruolo+'\')">✎</button></td></tr>').join('') +
+    d.linee.map(l=>{
+      const validi = l.tutti ? totMat : (l.materiali||[]).filter(id=>d.materiali.some(m=>m.id===id)).length;
+      return '<tr><td class="testo"><b>'+escapeHtml(l.nome)+'</b></td><td class="testo">Linea (pagina richieste)</td>'+
+        '<td class="testo">'+(l.email?escapeHtml(l.email):'<span class="sa-stato no">senza mail</span>')+'</td>'+
+        '<td class="testo">'+(l.tutti?'Tutti':validi+' su '+totMat)+'</td>'+
+        '<td class="testo">'+(l.daReimpostare?'<span class="sa-stato no">da reimpostare</span>':stato(l.haPassword))+'</td>'+
+        '<td class="testo">'+(l.attiva?'sì':'<span class="sa-stato no">no</span>')+'</td>'+
+        '<td class="az"><button title="Modifica linea" onclick="apriLinea('+l.id+')">✎</button></td></tr>';
+    }).join('');
+  box.innerHTML =
+    '<div class="sa-link"><b style="font-size:12px;color:var(--text-muted)">Pagina delle linee:</b>'+
+      '<input type="text" id="sa-link-linee" value="'+escapeHtml(linkPaginaLinee())+'" onchange="saSalvaLink()" autocomplete="off" spellcheck="false">'+
+      '<button class="btn-secondary" onclick="saCopiaLink()">Copia</button></div>'+
+    '<div class="sa-barra"><button class="btn-viola" onclick="apriLinea(null)">+ Nuovo profilo</button>'+
+      '<span class="sa-conta">Le password non si possono rileggere: si possono solo sostituire.</span></div>'+
+    '<div class="sa-tabwrap"><table class="sa-tab"><thead><tr><th>Nome</th><th>Ruolo</th><th>Mail notifiche</th><th>Materiali</th><th>Password</th><th>Attivo</th><th></th></tr></thead>'+
+    '<tbody>'+righe+'</tbody></table></div>';
+}
+async function saSalvaLink(){
+  const inp = document.getElementById('sa-link-linee');
+  try{
+    const d = await saFetch('/api/sa/link', { link: inp.value.trim() });
+    richData.linkLinee = d.link || '';
+    inp.value = linkPaginaLinee();
+    showSuccess('Indirizzo salvato!');
+  }catch(e){ showAlert(e.message||String(e),'err'); inp.value = linkPaginaLinee(); }
+}
+function saCopiaLink(){
+  const txt = document.getElementById('sa-link-linee').value.trim();
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>showSuccess('Indirizzo copiato!'), ()=>fallbackCopy(txt));
+  else fallbackCopy(txt);
+}
+function saApriPassword(ruolo){
+  saPwdRuolo = ruolo;
+  const nomi = { gestore:'Gestione', visualizzatore:'Visualizzatore', superadmin:'Super Admin' };
+  const info = {
+    gestore:'Chi è entrato con la password vecchia dovrà rientrare con quella nuova.',
+    visualizzatore:'I visualizzatori entrati con la password vecchia dovranno rientrare.',
+    superadmin:'Tu resti dentro; altri pannelli Super Admin aperti dovranno rientrare.'
+  };
+  document.getElementById('m-sp-title').textContent = 'Password · ' + nomi[ruolo];
+  document.getElementById('m-sp-info').textContent = info[ruolo] + ' Deve essere diversa dalle altre password.';
+  nascondiCampiPassword(['m-sp-nuova','m-sp-ripeti']);
+  openModal('modal-sa-pwd');
+  setTimeout(()=>document.getElementById('m-sp-nuova').focus(), 50);
+}
+async function saSalvaPassword(){
+  const nuova = document.getElementById('m-sp-nuova').value;
+  const ripeti = document.getElementById('m-sp-ripeti').value;
+  if(nuova.length < 8){ showAlert('La password deve avere almeno 8 caratteri','err'); return; }
+  if(nuova !== ripeti){ showAlert('Le due password non coincidono','err'); return; }
+  showSpinner('Salvataggio...');
+  try{
+    const d = await saFetch('/api/sa/password', { ruolo: saPwdRuolo, password: nuova });
+    if(d.token) setTokenSA(d.token);
+    nascondiCampiPassword(['m-sp-nuova','m-sp-ripeti']);
+    closeModal('modal-sa-pwd');
+    await saCaricaProfili();
+    showSuccess('Password salvata!');
+  }catch(e){ hideSpinner(); showAlert(e.message||String(e),'err'); }
+}
+
+// ---------------- DATABASE ----------------
+const SA_TABELLE_UI = [
+  { id:'materiali', nome:'Materiali' }, { id:'fornitori', nome:'Fornitori' }, { id:'ordini', nome:'Ordini' },
+  { id:'ddt', nome:'DDT' }, { id:'consegne', nome:'Consegne' }, { id:'armadietto', nome:'Armadietto' },
+  { id:'richieste', nome:'Richieste' }, { id:'storico', nome:'Storico modifiche' }
+];
+const SA_ETICHETTE = {
+  id:'ID', tipologia:'Nome materiale', codice:'Codice conto', classe:'Classe', numero_codifica:'N° codifica', um:'U.M.',
+  updated_at:'Aggiornato', materiale_id:'ID materiale', nome:'Fornitore', prezzo:'Prezzo', posizione:'Posizione',
+  numero:'Numero', data:'Data', destinatario:'Destinatario', materiale:'Materiale', fornitore:'Fornitore', qta:'Qtà',
+  totale:'Totale', ordine_id:'ID ordine', linea:'Linea', material_id:'ID materiale', giacenza:'Giacenza', linea_id:'ID linea',
+  creata_il:'Creata il', stato:'Stato', richiedente:'Richiedente', note:'Note', righe:'Righe (elenco)', chiusa_il:'Chiusa il',
+  motivo:'Motivo', mail_stato:'Mail', mail_info:'Info mail',
+  ts:'Quando', tabella:'Tabella', chiave:'Riga', azione:'Azione', cambi:'Cosa è cambiato'
+};
+const SA_MAX_RIGHE = 400;
+let saTabellaAttiva = 'materiali';
+let saGriglia = null;     // { tabella, pk, colonne, righe:[{o, v, nuova, elim}], filtri, ordina, solaLettura }
+let saSeqNuove = 0;
+
+function saDisp(c, v){
+  if(v == null) return '';
+  if(c.tipo === 'data' && /^\d{4}-\d{2}-\d{2}$/.test(String(v))){ const p = String(v).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  if(c.k === 'updated_at' && v) return sicData(Number(v) * 1000);
+  if(c.k === 'ts' && v) return sicData(Number(v));
+  return String(v);
+}
+function saContaModifiche(g){
+  let n = 0;
+  g.righe.forEach(r=>{ if(r.elim && !r.nuova) n++; else if(r.nuova && !r.elim && saRigaPiena(g, r)) n++; else if(!r.nuova && !r.elim && saCampiCambiati(g, r).length) n++; });
+  return n;
+}
+function saRigaPiena(g, r){ return g.colonne.some(c=>!c.auto && String(r.v[c.k]||'').trim() !== ''); }
+function saCampiCambiati(g, r){ return g.colonne.filter(c=>!c.auto && r.v[c.k] !== saDisp(c, r.o[c.k])); }
+
+function renderSottoschedeSA(){
+  document.getElementById('sa-sottoschede').innerHTML = SA_TABELLE_UI.map(t=>
+    '<button class="sa-sotto'+(t.id===saTabellaAttiva?' attiva':'')+'" onclick="saApriTabella(\''+t.id+'\')">'+t.nome+'</button>').join('');
+}
+async function saApriTabella(id, forza){
+  if(!forza && id === saTabellaAttiva && saGriglia) return;
+  if(saModificheAperte() && !await showConfirm('Ci sono modifiche non salvate in questa tabella. Cambiare tabella e perderle?','Modifiche non salvate','Cambia')) return;
+  saTabellaAttiva = id;
+  renderSottoschedeSA();
+  const box = document.getElementById('sa-griglia');
+  box.innerHTML = '<div class="sic-vuoto">Caricamento…</div>';
+  try{
+    if(id === 'storico'){
+      const d = await saFetch('/api/sa/storico', { limite: 3000 });
+      const colonne = [{k:'ts',tipo:'intero',auto:true},{k:'tabella',tipo:'testo'},{k:'chiave',tipo:'testo'},{k:'azione',tipo:'testo'},{k:'cambi',tipo:'testo'}];
+      const righe = d.righe.map(x=>({ o:{ ts:x.ts, tabella:x.tabella, chiave:x.chiave, azione:x.azione, cambi:saDescriviCambi(x) }, v:{}, nuova:false, elim:false }));
+      righe.forEach(r=>colonne.forEach(c=>r.v[c.k] = saDisp(c, r.o[c.k])));
+      saGriglia = { tabella:'storico', pk:'ts', colonne, righe, filtri:{}, ordina:null, solaLettura:true };
+    } else {
+      const d = await saFetch('/api/sa/db/leggi', { tabella: id });
+      const righe = d.righe.map(o=>{ const v = {}; d.colonne.forEach(c=>v[c.k] = saDisp(c, o[c.k])); return { o, v, nuova:false, elim:false }; });
+      saGriglia = { tabella:id, pk:d.pk, pkManuale:d.pkManuale, colonne:d.colonne.map(c=>Object.assign({}, c, (d.pkManuale && c.k===d.pk) ? { soloNuove:true } : {})), righe, filtri:{}, ordina:null, solaLettura:false };
+    }
+    renderGrigliaSA();
+  }catch(e){
+    box.innerHTML = '<div class="sic-card largo"><div class="sic-testo">'+escapeHtml(e.message||String(e))+'</div></div>';
+  }
+}
+function saDescriviCambi(x){
+  let p = {}, d = {};
+  try{ p = x.prima ? JSON.parse(x.prima) : {}; }catch(_){}
+  try{ d = x.dopo ? JSON.parse(x.dopo) : {}; }catch(_){}
+  const f = v=>v==null||v===''?'vuoto':String(v);
+  if(x.azione === 'modificata'){
+    const ks = Object.keys(d).filter(k=>k!=='updated_at' && String(p[k]) !== String(d[k]));
+    return ks.map(k=>(SA_ETICHETTE[k]||k)+': '+f(p[k])+' → '+f(d[k])).join(' · ');
+  }
+  if(x.azione === 'aggiunta') return Object.keys(d).filter(k=>d[k]!==''&&d[k]!=null).map(k=>(SA_ETICHETTE[k]||k)+': '+f(d[k])).join(' · ');
+  if(x.azione === 'eliminata') return Object.keys(p).filter(k=>p[k]!==''&&p[k]!=null&&k!=='updated_at').map(k=>(SA_ETICHETTE[k]||k)+': '+f(p[k])).join(' · ');
+  return '';
+}
+function saRigheVisibili(g){
+  let r = g.righe.filter(x=>{
+    for(const k in g.filtri){
+      const f = g.filtri[k]; if(!f) continue;
+      if(!f.has(String(x.v[k]||''))) return false;
+    }
+    return true;
+  });
+  if(g.ordina){
+    const { k, dir } = g.ordina;
+    const col = g.colonne.find(c=>c.k===k);
+    const num = col && (col.tipo==='intero'||col.tipo==='numero');
+    const chiaveOrd = x=>{
+      if(col && col.tipo==='data'){ const p = String(x.v[k]||'').split('/'); return p.length===3 ? p[2]+p[1]+p[0] : ''; }
+      if(k==='ts'||k==='updated_at') return Number(x.o[k])||0;
+      return num ? (x.v[k]===''?-Infinity:Number(String(x.v[k]).replace(',','.'))) : String(x.v[k]||'').toLowerCase();
+    };
+    r = r.slice().sort((a,b)=>{ const A = chiaveOrd(a), B = chiaveOrd(b); return (A<B?-1:A>B?1:0) * dir; });
+  }
+  // le righe nuove restano sempre in cima
+  return r.filter(x=>x.nuova).concat(r.filter(x=>!x.nuova));
+}
+function renderGrigliaSA(){
+  const g = saGriglia; if(!g) return;
+  const box = document.getElementById('sa-griglia');
+  const vis = saRigheVisibili(g);
+  g.vis = vis.slice(0, SA_MAX_RIGHE);
+  const mod = g.solaLettura ? 0 : saContaModifiche(g);
+  const filtrata = Object.keys(g.filtri).some(k=>g.filtri[k]);
+  const thead = (g.solaLettura ? '' : '<th></th>') + g.colonne.map(c=>
+    '<th class="'+(c.auto?'auto ':'')+(c.obbl?'obbl':'')+'">'+escapeHtml(SA_ETICHETTE[c.k]||c.k)+
+    '<button class="sa-fbtn'+(g.filtri[c.k]||(g.ordina&&g.ordina.k===c.k)?' attivo':'')+'" onclick="saApriFiltro(event,\''+c.k+'\')" title="Ordina e filtra">▾</button></th>').join('');
+  const tbody = g.vis.map((r, i)=>{
+    const cls = (r.nuova?'nuova ':'')+(r.elim?'elim':'');
+    const az = g.solaLettura ? '' : '<td class="az"><button title="'+(r.elim?'Annulla eliminazione':'Elimina riga')+'" onclick="saToggleElimina('+i+')">'+(r.elim?'↺':'🗑')+'</button></td>';
+    return '<tr class="'+cls+'">'+az+g.colonne.map((c, j)=>{
+      const val = r.v[c.k];
+      if(g.solaLettura) return '<td class="testo"'+(c.k==='cambi'?' style="white-space:normal;min-width:320px"':' style="white-space:nowrap"')+'>'+escapeHtml(val)+'</td>';
+      if(c.auto || (c.soloNuove && !r.nuova)) return '<td class="auto">'+escapeHtml(val)+'</td>';
+      const cambiata = !r.nuova && val !== saDisp(c, r.o[c.k]);
+      return '<td class="'+(cambiata?'cambiata':'')+'"><input data-r="'+i+'" data-k="'+c.k+'" value="'+escapeHtml(val)+'"'+(c.tipo==='data'?' placeholder="gg/mm/aaaa"':'')+'></td>';
+    }).join('')+'</tr>';
+  }).join('') || '<tr><td colspan="'+(g.colonne.length+1)+'" class="testo" style="padding:20px;text-align:center;color:var(--text-muted)">Nessuna riga</td></tr>';
+  box.innerHTML =
+    '<div class="sa-barra">'+
+      (g.solaLettura ? '' :
+        '<button class="btn-viola" onclick="saNuovaRiga()">＋ Riga</button>'+
+        '<button class="btn-primary" onclick="saSalvaTabella()"'+(mod?'':' disabled style="opacity:.5"')+'>Salva'+(mod?' ('+mod+')':'')+'</button>'+
+        '<button class="btn-secondary" onclick="saAnnullaTabella()"'+(mod?'':' disabled style="opacity:.5"')+'>Annulla modifiche</button>')+
+      (filtrata||g.ordina ? '<button class="btn-secondary" onclick="saAzzeraFiltri()">Azzera filtri</button>' : '')+
+      '<button class="btn-secondary" onclick="saApriTabella(saTabellaAttiva, true)" title="Rileggi dal database">↻ Ricarica</button>'+
+      '<span class="sa-conta">'+(vis.length===g.righe.length ? g.righe.length+' righe' : vis.length+' di '+g.righe.length+' righe')+
+        (vis.length>SA_MAX_RIGHE ? ' · mostrate le prime '+SA_MAX_RIGHE+': usa i filtri ▾' : '')+
+        (g.solaLettura ? '' : ' · incolla da Excel: clic su una cella e Ctrl+V')+'</span>'+
+    '</div>'+
+    '<div class="sa-tabwrap"><table class="sa-tab"><thead><tr>'+thead+'</tr></thead><tbody id="sa-tbody">'+tbody+'</tbody></table></div>';
+  const tb = document.getElementById('sa-tbody');
+  if(!g.solaLettura){
+    tb.addEventListener('input', saInputCella);
+    tb.addEventListener('paste', saIncolla);
+    tb.addEventListener('keydown', saTastiCella);
+  }
+}
+function saAggiornaBarra(){
+  // ridisegna solo la barra (contatore e pulsanti) senza perdere il punto in cui si sta scrivendo
+  const g = saGriglia; if(!g) return;
+  const mod = saContaModifiche(g);
+  const barra = document.querySelector('#sa-griglia .sa-barra');
+  if(!barra) return;
+  const [salva, annulla] = barra.querySelectorAll('.btn-primary, .btn-secondary');
+  if(salva){ salva.textContent = 'Salva' + (mod ? ' ('+mod+')' : ''); salva.disabled = !mod; salva.style.opacity = mod ? '' : '.5'; }
+  if(annulla && annulla.textContent.indexOf('Annulla') === 0){ annulla.disabled = !mod; annulla.style.opacity = mod ? '' : '.5'; }
+}
+function saInputCella(ev){
+  const inp = ev.target; if(!inp.dataset || inp.dataset.r == null) return;
+  const g = saGriglia, r = g.vis[Number(inp.dataset.r)], k = inp.dataset.k;
+  r.v[k] = inp.value;
+  const c = g.colonne.find(x=>x.k===k);
+  if(!r.nuova) inp.parentNode.classList.toggle('cambiata', inp.value !== saDisp(c, r.o[k]));
+  saAggiornaBarra();
+}
+function saTastiCella(ev){
+  const inp = ev.target; if(!inp.dataset || inp.dataset.r == null) return;
+  let dr = 0;
+  if(ev.key === 'Enter' || ev.key === 'ArrowDown') dr = 1;
+  else if(ev.key === 'ArrowUp') dr = -1;
+  if(!dr) return;
+  ev.preventDefault();
+  const dest = document.querySelector('#sa-tbody input[data-r="'+(Number(inp.dataset.r)+dr)+'"][data-k="'+inp.dataset.k+'"]');
+  if(dest){ dest.focus(); dest.select(); }
+}
+// Incolla un blocco copiato da Excel (righe a capo, colonne con tabulazione) a partire dalla cella scelta
+function saIncolla(ev){
+  const inp = ev.target; if(!inp.dataset || inp.dataset.r == null) return;
+  const testo = (ev.clipboardData || window.clipboardData).getData('text');
+  if(!/[\t\n]/.test(testo.replace(/\n$/, ''))) return;   // un valore solo: incolla normale
+  ev.preventDefault();
+  const g = saGriglia;
+  const righe = testo.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(x=>x.split('\t'));
+  const scrivibili = g.colonne.filter(c=>!c.auto);
+  const c0 = scrivibili.findIndex(c=>c.k===inp.dataset.k);
+  let r0 = Number(inp.dataset.r);
+  let bersagli = g.vis.slice();
+  // partendo da una riga nuova, le righe in piu' diventano righe nuove (non si scrive sopra quelle esistenti);
+  // partendo da una riga esistente si scrive verso il basso, come in Excel
+  if(bersagli[r0] && bersagli[r0].nuova){
+    let fine = r0 + 1;
+    while(fine < bersagli.length && bersagli[fine].nuova) fine++;
+    bersagli = bersagli.slice(0, fine);
+  }
+  righe.forEach((celle, i)=>{
+    let r = bersagli[r0 + i];
+    if(!r){
+      // le righe in piu' vanno subito dopo l'ultima toccata, cosi' restano nell'ordine di Excel
+      r = saCreaRiga();
+      g.righe.splice(g.righe.indexOf(bersagli[bersagli.length-1]) + 1, 0, r);
+      bersagli.push(r);
+    }
+    celle.forEach((val, j)=>{
+      const c = scrivibili[c0 + j]; if(!c) return;
+      if(c.soloNuove && !r.nuova) return;
+      r.v[c.k] = val.trim();
+    });
+  });
+  renderGrigliaSA();
+  showSuccess('Incollate '+righe.length+' righe');
+}
+function saCreaRiga(){
+  const g = saGriglia, v = {};
+  g.colonne.forEach(c=>v[c.k] = '');
+  if(g.tabella === 'richieste'){ v.stato = 'in_attesa'; v.righe = '[]'; v.mail_stato = 'nessuna_mail'; }
+  return { o:{}, v, nuova:true, elim:false, seq: ++saSeqNuove };
+}
+function saNuovaRiga(){
+  const g = saGriglia; if(!g || g.solaLettura) return;
+  g.righe.unshift(saCreaRiga());
+  renderGrigliaSA();
+  const primo = document.querySelector('#sa-tbody input[data-r="0"]');
+  if(primo) primo.focus();
+}
+function saToggleElimina(i){
+  const g = saGriglia, r = g.vis[i]; if(!r) return;
+  if(r.nuova){ g.righe.splice(g.righe.indexOf(r), 1); }
+  else r.elim = !r.elim;
+  renderGrigliaSA();
+}
+async function saAnnullaTabella(){
+  if(!await showConfirm('Annullare tutte le modifiche non salvate di questa tabella?','Annulla modifiche','Annulla modifiche')) return;
+  saGriglia = null;
+  saApriTabella(saTabellaAttiva, true);
+}
+async function saSalvaTabella(){
+  const g = saGriglia; if(!g || g.solaLettura) return;
+  const modifiche = [], nuove = [], eliminate = [];
+  g.righe.forEach(r=>{
+    if(r.elim && !r.nuova){ eliminate.push(r.o[g.pk]); return; }
+    if(r.elim) return;
+    if(r.nuova){
+      if(!saRigaPiena(g, r)) return;
+      const campi = {}; g.colonne.forEach(c=>{ if(!c.auto) campi[c.k] = r.v[c.k]; });
+      nuove.push({ campi });
+      return;
+    }
+    const cambiati = saCampiCambiati(g, r);
+    if(cambiati.length){ const campi = {}; cambiati.forEach(c=>campi[c.k] = r.v[c.k]); modifiche.push({ pk: r.o[g.pk], campi }); }
+  });
+  const n = modifiche.length + nuove.length + eliminate.length;
+  if(!n){ showAlert('Nessuna modifica da salvare','err'); return; }
+  if(eliminate.length && !await showConfirm('Stai per eliminare '+eliminate.length+' righe dal database'+(g.tabella==='materiali'?' (con i loro fornitori)':g.tabella==='ordini'?' (con i loro DDT)':'')+'. Continuare?','Elimina righe','Salva')) return;
+  showSpinner('Salvataggio...');
+  try{
+    const d = await saFetch('/api/sa/db/salva', { tabella: g.tabella, modifiche, nuove, eliminate });
+    saGriglia = null;
+    await saApriTabella(saTabellaAttiva, true);
+    showSuccess('Salvate '+(d.cambiate||n)+' modifiche');
+  }catch(e){ hideSpinner(); showAlert(e.message||String(e),'err'); }
+}
+
+// Filtro della colonna: ordina A→Z / Z→A, cerca, spunta i valori da vedere
+let saFiltroK = null, saFiltroSel = null;
+function saApriFiltro(ev, k){
+  ev.stopPropagation();
+  const g = saGriglia, box = document.getElementById('sa-filtro');
+  saFiltroK = k;
+  const valori = [...new Set(g.righe.map(r=>String(r.v[k]||'')))].sort((a,b)=>a.localeCompare(b,'it',{numeric:true}));
+  saFiltroSel = new Set(g.filtri[k] ? g.filtri[k] : valori);
+  box.innerHTML =
+    '<div class="riga"><button class="btn-secondary" onclick="saOrdina(1)">A → Z</button><button class="btn-secondary" onclick="saOrdina(-1)">Z → A</button></div>'+
+    '<input type="text" id="sa-filtro-cerca" placeholder="Cerca…" oninput="saFiltroLista()" autocomplete="off">'+
+    '<label style="display:flex;gap:6px;align-items:center;padding:2px 4px;font-weight:700"><input type="checkbox" id="sa-filtro-tutti" onchange="saFiltroTutti(this.checked)"> Seleziona tutto</label>'+
+    '<div class="vals" id="sa-filtro-vals"></div>'+
+    '<div class="riga"><button class="btn-primary" onclick="saApplicaFiltro()">Applica</button><button class="btn-secondary" onclick="saTogliFiltro()">Togli filtro</button></div>';
+  box.dataset.valori = JSON.stringify(valori.slice(0, 2000));
+  box.hidden = false;
+  const rc = ev.target.getBoundingClientRect();
+  box.style.left = Math.max(8, Math.min(rc.left - 120, window.innerWidth - 280)) + 'px';
+  box.style.top = Math.min(rc.bottom + 6, window.innerHeight - 380) + 'px';
+  saFiltroLista();
+  setTimeout(()=>document.getElementById('sa-filtro-cerca').focus(), 20);
+}
+function saFiltroValoriVisibili(){
+  const tutti = JSON.parse(document.getElementById('sa-filtro').dataset.valori || '[]');
+  const q = (document.getElementById('sa-filtro-cerca').value || '').toLowerCase();
+  return q ? tutti.filter(v=>v.toLowerCase().includes(q)) : tutti;
+}
+function saFiltroLista(){
+  const vis = saFiltroValoriVisibili();
+  document.getElementById('sa-filtro-vals').innerHTML = vis.slice(0, 300).map(v=>
+    '<label><input type="checkbox" '+(saFiltroSel.has(v)?'checked':'')+' data-v="'+escapeHtml(v)+'" onchange="saFiltroSpunta(this)"> '+(v===''?'<i>(vuoto)</i>':escapeHtml(v.length>60?v.slice(0,60)+'…':v))+'</label>').join('') +
+    (vis.length>300 ? '<div style="padding:4px;color:var(--text-muted)">… altri '+(vis.length-300)+': restringi con Cerca</div>' : '');
+  document.getElementById('sa-filtro-tutti').checked = vis.every(v=>saFiltroSel.has(v));
+}
+function saFiltroSpunta(cb){ if(cb.checked) saFiltroSel.add(cb.dataset.v); else saFiltroSel.delete(cb.dataset.v); }
+function saFiltroTutti(on){ saFiltroValoriVisibili().forEach(v=>{ if(on) saFiltroSel.add(v); else saFiltroSel.delete(v); }); saFiltroLista(); }
+function saApplicaFiltro(){
+  const g = saGriglia, tutti = JSON.parse(document.getElementById('sa-filtro').dataset.valori || '[]');
+  const q = (document.getElementById('sa-filtro-cerca').value || '').trim();
+  // con una ricerca scritta valgono solo i valori trovati e spuntati
+  const scelti = q ? new Set(saFiltroValoriVisibili().filter(v=>saFiltroSel.has(v))) : saFiltroSel;
+  g.filtri[saFiltroK] = (scelti.size === tutti.length) ? null : new Set(scelti);
+  saChiudiFiltro(); renderGrigliaSA();
+}
+function saTogliFiltro(){ saGriglia.filtri[saFiltroK] = null; if(saGriglia.ordina && saGriglia.ordina.k===saFiltroK) saGriglia.ordina = null; saChiudiFiltro(); renderGrigliaSA(); }
+function saOrdina(dir){ saGriglia.ordina = { k: saFiltroK, dir }; saChiudiFiltro(); renderGrigliaSA(); }
+function saAzzeraFiltri(){ saGriglia.filtri = {}; saGriglia.ordina = null; renderGrigliaSA(); }
+function saChiudiFiltro(){ document.getElementById('sa-filtro').hidden = true; }
+document.addEventListener('click', (ev)=>{
+  const box = document.getElementById('sa-filtro');
+  if(box && !box.hidden && !box.contains(ev.target) && !ev.target.classList.contains('sa-fbtn')) saChiudiFiltro();
+});
+window.addEventListener('beforeunload', (ev)=>{ if(modoSA && saModificheAperte()){ ev.preventDefault(); ev.returnValue = ''; } });
+
+// ===========================================================
 // SICUREZZA
-// Scheda solo per chi gestisce. Leggere basta la sessione; per modificare serve la chiave
+// Scheda del Super Admin. Leggere basta la sessione; per modificare serve la chiave
 // amministratore, che si scrive qui ogni volta e non viene salvata da nessuna parte.
 // ===========================================================
 let sicDati = null;
@@ -4463,16 +5100,14 @@ function sicBadge(){
 }
 function avviaControlloSicurezza(){
   clearInterval(sicTimer);
-  if(solaLettura || !appProtetta) return;
   caricaSicurezza(true);
-  sicTimer = setInterval(()=>{ if(!document.hidden) caricaSicurezza(true); }, 180000);
+  sicTimer = setInterval(()=>{ if(!document.hidden && getTokenSA()) caricaSicurezza(true); }, 180000);
 }
 async function caricaSicurezza(silenzioso){
-  if(solaLettura) return;
   try{
-    const d = await apiFetch('/api/sicurezza/dati', { method:'POST', body:'{}' });
+    const d = await saFetch('/api/sicurezza/dati', {});
     sicDati = d; sicBadge();
-    if(activeTab==='sicurezza') renderSicurezza();
+    if(saSchedaAttiva==='sicurezza') renderSicurezza();
   }catch(e){
     if(silenzioso) return;
     const box = document.getElementById('sic-contenuto');
@@ -4483,19 +5118,13 @@ async function caricaSicurezza(silenzioso){
     }
   }
 }
-// Chiamata che modifica: chiave amministratore obbligatoria
+// Chiamata che modifica (basta la sessione del Super Admin)
 async function sicAzione(path, corpo, msgSpinner, msgOk){
   if(sicOccupata) return null;
-  const chiave = sicChiaveAdmin();
-  if(!chiave){
-    showAlert('Scrivi la chiave amministratore in alto nella scheda','err');
-    const c = document.getElementById('sic-chiave'); if(c) c.focus();
-    return null;
-  }
   sicOccupata = true;
   showSpinner(msgSpinner || 'Salvataggio...');
   try{
-    const d = await apiFetch(path, { method:'POST', body: JSON.stringify(Object.assign({ chiave }, corpo||{})) });
+    const d = await saFetch(path, corpo || {});
     if(d.modo){ sicDati = d; sicBadge(); }
     showSuccess(msgOk || 'Fatto!');
     return d;
@@ -4531,7 +5160,7 @@ function sicCanaleCasuale(){
 async function sicProvaNotifica(){
   showSpinner('Invio della prova...');
   try{
-    const d = await apiFetch('/api/sicurezza/prova-notifica', { method:'POST', body:'{}' });
+    const d = await saFetch('/api/sicurezza/prova-notifica', {});
     if(d.inviata) showSuccess('Prova inviata!');
     else { hideSpinner(); showAlert('Nessuna notifica inviata: salva prima il nome del canale','err'); }
   }catch(e){ hideSpinner(); showAlert(e.message || String(e), 'err'); }
@@ -4554,18 +5183,15 @@ async function sicEliminaChiave(nome){
 }
 async function sicAllarmiLetti(){
   try{
-    const d = await apiFetch('/api/sicurezza/allarmi-letti', { method:'POST', body:'{}' });
+    const d = await saFetch('/api/sicurezza/allarmi-letti', {});
     sicDati = d; sicBadge(); renderSicurezza();
   }catch(e){ showAlert(e.message || String(e), 'err'); }
 }
 async function sicLogoutTutti(){
-  if(!await showConfirm('Tutti i dispositivi (app, visualizzatori e pagina delle linee) dovranno rientrare con la password, anche questo. Le password non cambiano. Procedere?','Fai rifare il login a tutti','Procedi')) return;
+  if(!await showConfirm('Tutti i dispositivi (app, visualizzatori, pagina delle linee e questo pannello) dovranno rientrare con la password. Le password non cambiano. Procedere?','Fai rifare il login a tutti','Procedi')) return;
   const d = await sicAzione('/api/sicurezza/logout-tutti', {}, 'Chiusura delle sessioni...', 'Sessioni chiuse');
   if(!d) return;
-  setTimeout(()=>{
-    accessoPerso();
-    erroreBlocco('acc-errore', 'Tutte le sessioni sono state chiuse: entra di nuovo con la password.');
-  }, 900);
+  setTimeout(()=>saPerso('Tutte le sessioni sono state chiuse: entra di nuovo con la password.'), 900);
 }
 
 function renderSicurezza(){
@@ -4574,7 +5200,6 @@ function renderSicurezza(){
   const d = sicDati;
   if(!d){ box.innerHTML = '<div class="sic-vuoto">Caricamento…</div>'; return; }
   // la chiave scritta resta nel campo anche quando la scheda si ridisegna
-  const chiaveScritta = sicChiaveAdmin();
   const ntfyScritto = document.getElementById('sic-ntfy') ? document.getElementById('sic-ntfy').value : null;
   const blocca = d.modo === 'blocca';
   const occhio = '<button type="button" class="occhio" data-occhio="sic-chiave" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>';
@@ -4598,9 +5223,6 @@ function renderSicurezza(){
       '<div class="sic-testo" style="margin:8px 0 0">Nello script Google: <b>Impostazioni progetto → Proprietà script → Aggiungi</b>, nome <b>CHIAVE_WORKER</b>, valore questa chiave.</div></div>'
     : '';
   box.innerHTML =
-    '<div class="sic-card largo"><div class="sic-titolo">Chiave amministratore</div>'+
-      '<p class="sic-testo">Serve per cambiare modalità, chiavi, notifiche e per chiudere le sessioni. Non viene salvata: resta solo finché la scheda è aperta.</p>'+
-      '<div class="sic-riga"><div class="pass-campo"><input type="password" id="sic-chiave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Chiave amministratore">'+occhio+'</div></div></div>'+
     '<div class="sic-card"><div class="sic-titolo">Modalità</div>'+
       '<div class="sic-modo"><button class="osserva'+(blocca?'':' attivo')+'" onclick="sicImpostaModo(\'osserva\')">Osserva</button><button class="blocca'+(blocca?' attivo':'')+'" onclick="sicImpostaModo(\'blocca\')">Blocca</button></div>'+
       '<p class="sic-testo" style="margin-top:10px">'+(blocca
@@ -4622,9 +5244,8 @@ function renderSicurezza(){
       nuova+'</div>'+
     '<div class="sic-card largo"><div class="sic-titolo">Chiamate rifiutate (ultimi 7 giorni)</div>'+chiamate+'</div>'+
     '<div class="sic-card largo rosso"><div class="sic-titolo">Emergenza</div>'+
-      '<p class="sic-testo">Se pensi che qualcuno sia entrato senza permesso: tutti escono e devono rimettere la password. Poi cambia la password con “Cambia password”.</p>'+
+      '<p class="sic-testo">Se pensi che qualcuno sia entrato senza permesso: tutti escono e devono rimettere la password. Poi cambia le password dalla scheda Profili.</p>'+
       '<button class="btn-danger" style="padding:10px 18px;font-size:13px" onclick="sicLogoutTutti()">Fai rifare il login a tutti</button></div>';
-  if(chiaveScritta) document.getElementById('sic-chiave').value = chiaveScritta;
 }
 
 // ===========================================================
@@ -4695,7 +5316,7 @@ function nascondiCampiPassword(ids){
 // non e' raggiungibile nemmeno da tastiera e sul telefono la schermata resta a grandezza piena
 function impostaInerte(on){
   document.body.classList.toggle('bloccata', on);
-  const liberi = ['blocco-app','alert-box','saving-overlay','success-toast'];
+  const liberi = ['blocco-app','alert-box','saving-overlay','success-toast','sa-app'];
   Array.from(document.body.children).forEach(el=>{
     if(el.tagName === 'SCRIPT' || liberi.indexOf(el.id) >= 0) return;
     el.inert = on;
@@ -4713,6 +5334,8 @@ function mostraBlocco(vista, errore){
   document.getElementById('blocco-attesa').hidden = vista !== 'attesa';
   document.getElementById('blocco-login').hidden = vista !== 'login';
   document.getElementById('blocco-imposta').hidden = !imposta;
+  document.getElementById('blocco-sa').hidden = true;
+  document.getElementById('blocco-sa-imposta').hidden = true;
   if(vista === 'login'){
     nascondiCampiPassword(['acc-password']);
     erroreBlocco('acc-errore', errore);
@@ -4741,7 +5364,6 @@ function sbloccaApp(){
   impostaInerte(false);
   document.getElementById('side-accesso').hidden = !appProtetta;
   setStickyOffsets();
-  avviaControlloSicurezza();
   if(!appAvviata){
     appAvviata = true;
     bootCloudFirst();
@@ -4954,7 +5576,17 @@ setupFabDrag();
   };
 });
 
-avvioApp();
+if(/(^|[?&])superadmin(=|&|$)/i.test(location.search.slice(1))) avvioSA(); else avvioApp();
+// Logo della schermata di accesso premuto 3 secondi: accesso del Super Admin
+(function(){
+  const logo = document.getElementById('blocco-logo'); if(!logo) return;
+  let t = null;
+  const via = ()=>{ clearTimeout(t); t = null; };
+  logo.addEventListener('pointerdown', (e)=>{ e.preventDefault(); via(); t = setTimeout(()=>{ t = null; avvioSA(); }, 3000); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>logo.addEventListener(ev, via));
+  logo.addEventListener('contextmenu', e=>e.preventDefault());
+  logo.draggable = false;
+})();
 </script>
 </body>
 </html>
