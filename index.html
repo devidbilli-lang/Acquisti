@@ -664,6 +664,36 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
    o, scorrendo di lato, le tabelle. */
 @media(min-width:1200px) and (min-height:620px){.side-accesso{position:fixed;left:16px;bottom:16px;width:220px;margin-top:0;z-index:5;}}
 @media(max-width:480px){.blocco-card{padding:22px 18px 18px;}.blocco-titolo{font-size:28px;}.blocco-logo{height:58px;}}
+/* ===== SICUREZZA ===== */
+.sic-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start;}
+.sic-card{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:16px 18px;box-shadow:0 0 16px 2px rgba(57,224,244,0.35),0 0 40px 8px rgba(57,224,244,0.12);}
+.sic-card.largo{grid-column:1/-1;}
+.sic-card.rosso{border-color:#dc2626;box-shadow:0 0 14px rgba(220,38,38,0.25);}
+.sic-titolo{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent2);margin-bottom:10px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.sic-card.rosso .sic-titolo{color:#dc2626;}
+.sic-testo{font-size:13px;color:var(--text-muted);font-weight:600;line-height:1.45;margin:0 0 10px;}
+.sic-riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.sic-riga input[type=text],.sic-riga .pass-campo{flex:1 1 200px;min-width:0;}
+.sic-modo{display:inline-flex;border-radius:999px;border:1.5px solid rgba(26,26,46,0.2);overflow:hidden;}
+.sic-modo button{border:none;background:transparent;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:'Montserrat',sans-serif;color:var(--text);}
+.sic-modo button.attivo.osserva{background:#fef9c3;color:#854d0e;}
+.sic-modo button.attivo.blocca{background:#dcfce7;color:#166534;}
+.sic-lista{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;}
+.sic-all{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.6);border:1px solid rgba(26,26,46,0.08);font-size:13px;}
+.sic-all.nuovo{border-color:#f59e0b;background:#fffbeb;}
+.sic-all .quando{font-size:11px;color:var(--text-muted);font-weight:700;white-space:nowrap;}
+.sic-pill{font-size:10px;font-weight:900;letter-spacing:.5px;padding:3px 7px;border-radius:999px;text-transform:uppercase;white-space:nowrap;}
+.sic-pill.grave{background:#fee2e2;color:#b91c1c;}
+.sic-pill.avviso{background:#fef3c7;color:#92400e;}
+.sic-pill.info{background:#e0f2fe;color:#075985;}
+.sic-tab{width:100%;border-collapse:collapse;font-size:12px;}
+.sic-tab th{text-align:left;font-size:11px;color:var(--text-muted);font-weight:800;padding:6px 8px;border-bottom:1.5px solid rgba(26,26,46,0.12);}
+.sic-tab td{padding:6px 8px;border-bottom:1px solid rgba(26,26,46,0.06);vertical-align:top;}
+.sic-nuova-chiave{margin-top:10px;padding:12px;border-radius:12px;background:#ecfdf5;border:1.5px solid #10b981;font-size:13px;}
+.sic-nuova-chiave code{display:block;margin:8px 0;padding:8px 10px;background:#fff;border-radius:8px;font-size:13px;word-break:break-all;user-select:all;}
+.sic-vuoto{font-size:13px;color:var(--text-muted);font-weight:600;padding:8px 0;}
+.sic-card input[type=text]{padding:10px 14px;border:1.5px solid var(--accent);border-radius:10px;font-size:14px;font-weight:600;font-family:'Montserrat',sans-serif;color:var(--text);background:#fff;box-shadow:0 0 6px rgba(57,224,244,0.2);text-transform:none !important;}
+.sic-card input[type=text]:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(57,224,244,0.22);}
 </style>
 </head>
 <body class="bloccata">
@@ -751,6 +781,11 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
     <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6z"/><path d="M8 10l4-6 4 6"/><path d="M10 14v2.5M14 14v2.5"/></svg>
     Richieste
     <span class="tab-badge" id="badge-richieste" hidden>0</span>
+  </button>
+  <button class="tab-btn solo-gestore" data-tab="sicurezza">
+    <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+    Sicurezza
+    <span class="tab-badge" id="badge-sicurezza" hidden>0</span>
   </button>
 </div>
 <div class="side-accesso" id="side-accesso" hidden>
@@ -977,6 +1012,9 @@ body.sola-lettura .stock-cell,body.sola-lettura .mail-chip.err{cursor:default;po
       </div>
     </div>
   </div>
+</div>
+<div id="tab-sicurezza" class="tab-panel solo-gestore">
+  <div class="sic-wrap" id="sic-contenuto"><div class="sic-vuoto">Caricamento…</div></div>
 </div>
 <!-- FAB inline a fine layout (segue la tabella attiva) -->
 <div class="fab-host"><button class="fab-add" id="fab">+ Aggiungi</button></div>
@@ -1484,8 +1522,9 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
     activeTab = btn.dataset.tab;
     // nella scheda Richieste non c'e' nulla da aggiungere a mano: il pulsante "+ Aggiungi" sparisce
-    document.querySelector('.fab-host').style.display = (activeTab==='richieste') ? 'none' : '';
+    document.querySelector('.fab-host').style.display = (activeTab==='richieste' || activeTab==='sicurezza') ? 'none' : '';
     if(activeTab==='richieste') caricaRichieste(true);
+    if(activeTab==='sicurezza') caricaSicurezza(false);
     filtra();
   });
 });
@@ -3430,7 +3469,7 @@ function renderPieConsegne(){
 // Configurazione interna: ogni dispositivo usa sempre questi valori.
 // Non c'e' piu' configurazione manuale; localStorage viene ignorato per le credenziali.
 const DEFAULT_API_URL   = 'https://mc-vt-api.devid-billi.workers.dev';
-const DEFAULT_API_TOKEN = '524352cb0554682c82bdfc1d3162cd5f64130e7dfa693bb0408bc8ccfd95f0ba';
+const DEFAULT_API_TOKEN = '';   // non piu' usato: l'accesso e' con la password dell'app
 const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwZWeANHx7OsVVeiw1yf4tpSzZvZJ_33Z_TANbf3XZrgMvsgWOBuCKUiBDVQJgUdFMV/exec';
 
 function getApiConfig(){
@@ -4399,6 +4438,196 @@ async function eliminaLinea(id){
 }
 
 // ===========================================================
+// SICUREZZA
+// Scheda solo per chi gestisce. Leggere basta la sessione; per modificare serve la chiave
+// amministratore, che si scrive qui ogni volta e non viene salvata da nessuna parte.
+// ===========================================================
+let sicDati = null;
+let sicChiaveCreata = null;   // { nome, chiave } mostrata una volta sola
+let sicOccupata = false;
+let sicTimer = null;
+
+function sicData(ms){
+  if(!ms) return '—';
+  const d = new Date(Number(ms));
+  return d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+}
+function sicChiaveAdmin(){
+  const c = document.getElementById('sic-chiave');
+  return c ? c.value.trim() : '';
+}
+function sicBadge(){
+  const b = document.getElementById('badge-sicurezza'); if(!b) return;
+  const n = sicDati ? Number(sicDati.daLeggere) || 0 : 0;
+  b.textContent = n; b.hidden = !n;
+}
+function avviaControlloSicurezza(){
+  clearInterval(sicTimer);
+  if(solaLettura || !appProtetta) return;
+  caricaSicurezza(true);
+  sicTimer = setInterval(()=>{ if(!document.hidden) caricaSicurezza(true); }, 180000);
+}
+async function caricaSicurezza(silenzioso){
+  if(solaLettura) return;
+  try{
+    const d = await apiFetch('/api/sicurezza/dati', { method:'POST', body:'{}' });
+    sicDati = d; sicBadge();
+    if(activeTab==='sicurezza') renderSicurezza();
+  }catch(e){
+    if(silenzioso) return;
+    const box = document.getElementById('sic-contenuto');
+    if(/Endpoint non trovato/i.test(e.message||'')){
+      box.innerHTML = '<div class="sic-card largo"><div class="sic-testo">Per usare questa scheda pubblica prima il nuovo <b>worker.js</b> su Cloudflare.</div></div>';
+    } else {
+      box.innerHTML = '<div class="sic-card largo"><div class="sic-testo">'+escapeHtml(e.message||String(e))+'</div></div>';
+    }
+  }
+}
+// Chiamata che modifica: chiave amministratore obbligatoria
+async function sicAzione(path, corpo, msgSpinner, msgOk){
+  if(sicOccupata) return null;
+  const chiave = sicChiaveAdmin();
+  if(!chiave){
+    showAlert('Scrivi la chiave amministratore in alto nella scheda','err');
+    const c = document.getElementById('sic-chiave'); if(c) c.focus();
+    return null;
+  }
+  sicOccupata = true;
+  showSpinner(msgSpinner || 'Salvataggio...');
+  try{
+    const d = await apiFetch(path, { method:'POST', body: JSON.stringify(Object.assign({ chiave }, corpo||{})) });
+    if(d.modo){ sicDati = d; sicBadge(); }
+    showSuccess(msgOk || 'Fatto!');
+    return d;
+  }catch(e){
+    hideSpinner();
+    showAlert(e.message || String(e), 'err');
+    return null;
+  }finally{
+    sicOccupata = false;
+  }
+}
+async function sicImpostaModo(modo){
+  if(sicDati && sicDati.modo === modo) return;
+  if(modo === 'blocca'){
+    const usaAdmin = sicDati && sicDati.chiamate.some(c=>c.motivo === 'script con la chiave amministratore');
+    const msg = usaAdmin
+      ? 'Negli ultimi giorni lo script dei fogli ha usato la chiave amministratore. Con Blocca si ferma finché non gli metti la sua chiave. Attivare comunque?'
+      : 'Con Blocca lo script dei fogli funziona solo con una chiave creata qui sotto. Attivare?';
+    if(!await showConfirm(msg, 'Modalità Blocca', 'Attiva')) return;
+  }
+  const d = await sicAzione('/api/sicurezza/imposta', { modo }, 'Salvataggio...', modo === 'blocca' ? 'Blocco attivo!' : 'Modalità Osserva');
+  if(d) renderSicurezza();
+}
+async function sicSalvaNtfy(){
+  const c = document.getElementById('sic-ntfy').value.trim();
+  const d = await sicAzione('/api/sicurezza/imposta', { ntfy: c }, 'Salvataggio...', c ? 'Notifiche attive!' : 'Notifiche spente');
+  if(d) renderSicurezza();
+}
+function sicCanaleCasuale(){
+  const a = new Uint8Array(12); crypto.getRandomValues(a);
+  document.getElementById('sic-ntfy').value = 'mcvt-' + Array.from(a, b=>'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+}
+async function sicProvaNotifica(){
+  showSpinner('Invio della prova...');
+  try{
+    const d = await apiFetch('/api/sicurezza/prova-notifica', { method:'POST', body:'{}' });
+    if(d.inviata) showSuccess('Prova inviata!');
+    else { hideSpinner(); showAlert('Nessuna notifica inviata: salva prima il nome del canale','err'); }
+  }catch(e){ hideSpinner(); showAlert(e.message || String(e), 'err'); }
+}
+async function sicNuovaChiave(){
+  const nome = document.getElementById('sic-nome-chiave').value.trim();
+  if(!nome){ showAlert('Scrivi a cosa serve la chiave','err'); return; }
+  const d = await sicAzione('/api/sicurezza/chiave-nuova', { nome }, 'Creazione...', 'Chiave creata!');
+  if(d && d.chiave){ sicChiaveCreata = { nome: d.nome, chiave: d.chiave }; renderSicurezza(); }
+}
+function sicCopiaChiave(){
+  if(!sicChiaveCreata) return;
+  navigator.clipboard.writeText(sicChiaveCreata.chiave).then(()=>showSuccess('Copiata!'), ()=>showAlert('Copia non riuscita: selezionala e copiala a mano','err'));
+}
+function sicNascondiChiave(){ sicChiaveCreata = null; renderSicurezza(); }
+async function sicEliminaChiave(nome){
+  if(!await showConfirm('Eliminare la chiave "'+nome+'"? Chi la usa (per esempio lo script dei fogli) smette subito di funzionare.','Elimina chiave')) return;
+  const d = await sicAzione('/api/sicurezza/chiave-elimina', { nome }, 'Eliminazione...', 'Eliminata!');
+  if(d) renderSicurezza();
+}
+async function sicAllarmiLetti(){
+  try{
+    const d = await apiFetch('/api/sicurezza/allarmi-letti', { method:'POST', body:'{}' });
+    sicDati = d; sicBadge(); renderSicurezza();
+  }catch(e){ showAlert(e.message || String(e), 'err'); }
+}
+async function sicLogoutTutti(){
+  if(!await showConfirm('Tutti i dispositivi (app, visualizzatori e pagina delle linee) dovranno rientrare con la password, anche questo. Le password non cambiano. Procedere?','Fai rifare il login a tutti','Procedi')) return;
+  const d = await sicAzione('/api/sicurezza/logout-tutti', {}, 'Chiusura delle sessioni...', 'Sessioni chiuse');
+  if(!d) return;
+  setTimeout(()=>{
+    accessoPerso();
+    erroreBlocco('acc-errore', 'Tutte le sessioni sono state chiuse: entra di nuovo con la password.');
+  }, 900);
+}
+
+function renderSicurezza(){
+  const box = document.getElementById('sic-contenuto');
+  if(!box) return;
+  const d = sicDati;
+  if(!d){ box.innerHTML = '<div class="sic-vuoto">Caricamento…</div>'; return; }
+  // la chiave scritta resta nel campo anche quando la scheda si ridisegna
+  const chiaveScritta = sicChiaveAdmin();
+  const ntfyScritto = document.getElementById('sic-ntfy') ? document.getElementById('sic-ntfy').value : null;
+  const blocca = d.modo === 'blocca';
+  const occhio = '<button type="button" class="occhio" data-occhio="sic-chiave" aria-label="Mostra la password" aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-sbarrato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1C11 5 11.5 5 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2"/><path d="M6.2 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>';
+  const allarmi = (d.allarmi||[]).map(a=>
+    '<div class="sic-all'+(a.letto?'':' nuovo')+'"><span class="sic-pill '+escapeHtml(a.gravita)+'">'+(a.gravita==='grave'?'Grave':a.gravita==='avviso'?'Avviso':'Info')+'</span>'+
+    '<div style="flex:1">'+escapeHtml(a.testo)+(a.ip?' <span class="quando">· '+escapeHtml(a.ip)+'</span>':'')+'</div><span class="quando">'+sicData(a.ts)+'</span></div>').join('')
+    || '<div class="sic-vuoto">Nessun allarme.</div>';
+  const chiamate = (d.chiamate||[]).length
+    ? '<table class="sic-tab"><thead><tr><th>Ultima</th><th>Motivo</th><th>Cosa</th><th>Volte</th><th>Da</th></tr></thead><tbody>'+
+      d.chiamate.map(c=>'<tr><td>'+sicData(c.ultimo)+'</td><td>'+escapeHtml(c.motivo)+'</td><td>'+escapeHtml(c.percorso)+'</td><td>'+c.n+'</td><td>'+escapeHtml(c.ip||'—')+'<br><span class="quando">'+escapeHtml(c.agente||'')+'</span></td></tr>').join('')+
+      '</tbody></table>'
+    : '<div class="sic-vuoto">Nessuna chiamata rifiutata negli ultimi 7 giorni.</div>';
+  const chiavi = (d.chiavi||[]).length
+    ? '<table class="sic-tab"><thead><tr><th>Nome</th><th>Creata</th><th>Ultimo uso</th><th></th></tr></thead><tbody>'+
+      d.chiavi.map(k=>'<tr><td><b>'+escapeHtml(k.nome)+'</b></td><td>'+sicData(k.creata)+'</td><td>'+(k.ultimo_uso?sicData(k.ultimo_uso):'mai')+'</td><td><button class="btn-danger" data-nome="'+escapeHtml(k.nome)+'" onclick="sicEliminaChiave(this.dataset.nome)">Elimina</button></td></tr>').join('')+
+      '</tbody></table>'
+    : '<div class="sic-vuoto">Nessuna chiave: lo script dei fogli usa ancora la chiave amministratore.</div>';
+  const nuova = sicChiaveCreata
+    ? '<div class="sic-nuova-chiave"><b>Chiave “'+escapeHtml(sicChiaveCreata.nome)+'”</b>: copiala adesso, non verrà più mostrata.<code>'+escapeHtml(sicChiaveCreata.chiave)+'</code>'+
+      '<div class="sic-riga"><button class="btn-primary" onclick="sicCopiaChiave()">Copia</button><button class="btn-secondary" onclick="sicNascondiChiave()">Fatto, nascondi</button></div>'+
+      '<div class="sic-testo" style="margin:8px 0 0">Nello script Google: <b>Impostazioni progetto → Proprietà script → Aggiungi</b>, nome <b>CHIAVE_WORKER</b>, valore questa chiave.</div></div>'
+    : '';
+  box.innerHTML =
+    '<div class="sic-card largo"><div class="sic-titolo">Chiave amministratore</div>'+
+      '<p class="sic-testo">Serve per cambiare modalità, chiavi, notifiche e per chiudere le sessioni. Non viene salvata: resta solo finché la scheda è aperta.</p>'+
+      '<div class="sic-riga"><div class="pass-campo"><input type="password" id="sic-chiave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Chiave amministratore">'+occhio+'</div></div></div>'+
+    '<div class="sic-card"><div class="sic-titolo">Modalità</div>'+
+      '<div class="sic-modo"><button class="osserva'+(blocca?'':' attivo')+'" onclick="sicImpostaModo(\'osserva\')">Osserva</button><button class="blocca'+(blocca?' attivo':'')+'" onclick="sicImpostaModo(\'blocca\')">Blocca</button></div>'+
+      '<p class="sic-testo" style="margin-top:10px">'+(blocca
+        ? '<b>Blocca</b>: lo script dei fogli entra solo con una chiave creata qui. La chiave amministratore non vale più per backup e mail.'
+        : '<b>Osserva</b>: lo script dei fogli può ancora usare la chiave amministratore, ma ogni giorno arriva un avviso. Quando lo script usa la sua chiave, passa a Blocca.')+
+      '</p><p class="sic-testo">Sempre attivi, in entrambe le modalità: password e sessioni obbligatorie, sola lettura per il visualizzatore, limite ai tentativi sbagliati, allarmi.</p></div>'+
+    '<div class="sic-card"><div class="sic-titolo">Notifiche sul telefono</div>'+
+      '<p class="sic-testo">Installa l’app gratuita <b>ntfy</b>, iscriviti al canale scritto qui e premi Salva. Le notifiche non contengono dati personali.</p>'+
+      '<div class="sic-riga"><input type="text" id="sic-ntfy" placeholder="nome del canale" value="'+escapeHtml(ntfyScritto != null ? ntfyScritto : (d.ntfy||''))+'" autocomplete="off" spellcheck="false">'+
+      '<button class="btn-secondary" onclick="sicCanaleCasuale()" title="Genera un nome difficile da indovinare">Genera</button></div>'+
+      '<div class="sic-riga" style="margin-top:8px"><button class="btn-primary" onclick="sicSalvaNtfy()">Salva</button><button class="btn-secondary" onclick="sicProvaNotifica()">Invia prova</button></div></div>'+
+    '<div class="sic-card largo"><div class="sic-titolo">Allarmi'+(d.daLeggere?' · '+d.daLeggere+' da leggere':'')+'</div>'+
+      (d.daLeggere?'<div class="sic-riga" style="margin-bottom:8px"><button class="btn-secondary" onclick="sicAllarmiLetti()">Segna tutti come letti</button></div>':'')+
+      '<div class="sic-lista">'+allarmi+'</div></div>'+
+    '<div class="sic-card largo"><div class="sic-titolo">Chiavi per lo script dei fogli</div>'+
+      '<p class="sic-testo">Lo script Google (backup e mail delle richieste) entra con una chiave sua: può solo leggere i dati per il backup e le richieste da notificare. Non apre l’app e non cambia le password.</p>'+
+      chiavi+
+      '<div class="sic-riga" style="margin-top:10px"><input type="text" id="sic-nome-chiave" placeholder="A cosa serve (es. Script Google)" maxlength="60"><button class="btn-viola" onclick="sicNuovaChiave()">+ Crea chiave</button></div>'+
+      nuova+'</div>'+
+    '<div class="sic-card largo"><div class="sic-titolo">Chiamate rifiutate (ultimi 7 giorni)</div>'+chiamate+'</div>'+
+    '<div class="sic-card largo rosso"><div class="sic-titolo">Emergenza</div>'+
+      '<p class="sic-testo">Se pensi che qualcuno sia entrato senza permesso: tutti escono e devono rimettere la password. Poi cambia la password con “Cambia password”.</p>'+
+      '<button class="btn-danger" style="padding:10px 18px;font-size:13px" onclick="sicLogoutTutti()">Fai rifare il login a tutti</button></div>';
+  if(chiaveScritta) document.getElementById('sic-chiave').value = chiaveScritta;
+}
+
+// ===========================================================
 // ACCESSO CON PASSWORD
 // La password la controlla il Worker: nella pagina non c'e' e non viene mai salvata.
 // Qui resta solo la sessione (un token a scadenza) dopo l'accesso riuscito.
@@ -4512,6 +4741,7 @@ function sbloccaApp(){
   impostaInerte(false);
   document.getElementById('side-accesso').hidden = !appProtetta;
   setStickyOffsets();
+  avviaControlloSicurezza();
   if(!appAvviata){
     appAvviata = true;
     bootCloudFirst();
@@ -4713,7 +4943,8 @@ setupFabDrag();
  'toggleHighlight','apriFab',
  'apriEvadi','confermaEvadi','confermaEvadiInterno','apriRifiuta','confermaRifiuta','riapriRichiesta','eliminaRichiesta','rinotificaRichiesta','eseguiSuRichiesta',
  'apriLinee','apriLinea','salvaLinea','eliminaLinea','salvaLinkLinee',
- 'apriCambiaPassword','salvaCambioPassword'
+ 'apriCambiaPassword','salvaCambioPassword',
+ 'sicImpostaModo','sicSalvaNtfy','sicNuovaChiave','sicEliminaChiave','sicLogoutTutti','sicAllarmiLetti','sicProvaNotifica'
 ].forEach(nome=>{
   const originale = window[nome];
   if(typeof originale !== 'function') return;
