@@ -580,13 +580,16 @@ async function entra(ev) {
 }
 $('form-accesso').onsubmit = entra;
 
+// Si entra solo dal link principale (una casella Password per tutti): uscendo si torna li'
+function vaiAllAccesso(messaggio) {
+  if (messaggio) { try { sessionStorage.setItem('mcvt_avviso_accesso', messaggio); } catch (_) {} }
+  location.replace(new URL('./', location.href).href);
+}
 function esci(messaggio) {
   if (invioInCorso) return;
   sessione = null; materiali = []; carrello = new Map(); idemInvio = null; classiAperte = new Set();
   mem.del(sessionStorage, K_SESS);
-  mostra('accesso');
-  preparaAccesso();
-  if (messaggio) avvisa(messaggio);
+  vaiAllAccesso(messaggio);
 }
 function sessioneScaduta() { esci('Sessione scaduta: inserisci di nuovo la password.'); }
 
@@ -946,8 +949,7 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { chiudi
     } catch (_) { /* rete assente: si riparte dall'accesso */ }
     sessione = null; mem.del(sessionStorage, K_SESS);
   }
-  mostra('accesso');
-  preparaAccesso();
+  vaiAllAccesso(salvata ? 'Sessione scaduta: inserisci di nuovo la password.' : '');
 })();
 </script>
 </body>
